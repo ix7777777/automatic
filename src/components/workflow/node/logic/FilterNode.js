@@ -1,5 +1,5 @@
 import { fabric } from 'fabric';
-import uuid from 'uuid/v4';
+import { v4 } from 'uuid';
 
 import LogicNode from './LogicNode';
 import { Port } from '../../../canvas/objects';
@@ -27,7 +27,7 @@ const FilterNode = fabric.util.createClass(LogicNode, {
 	},
 	duplicate() {
 		const options = this.toObject();
-		options.id = uuid();
+		options.id = v4();
 		options.name = `${options.name}_clone`;
 		const clonedObj = new FilterNode(options);
 		return clonedObj;
