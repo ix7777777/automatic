@@ -81,7 +81,7 @@ class WorkflowToolbar extends Component {
         const zoomValue = parseInt((zoomRatio * 100).toFixed(2), 10);
         return (
             <React.Fragment>
-                <div className="rde-canvas-editor-toolbar-interaction">
+                <div className="rde-editor-toolbar-interaction">
                     <Button.Group>
                         <CommonButton
                             type={interactionMode === 'selection' ? 'primary' : 'default'}
@@ -99,7 +99,7 @@ class WorkflowToolbar extends Component {
                         />
                     </Button.Group>
                 </div>
-                <div className="rde-canvas-editor-toolbar-zoom">
+                <div className="rde-editor-toolbar-zoom">
                     <Button.Group>
                         <CommonButton
                             style={{ borderBottomLeftRadius: '8px', borderTopLeftRadius: '8px' }}
