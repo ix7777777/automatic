@@ -3,7 +3,7 @@ import { fabric } from 'fabric';
 import Handler from './Handler';
 import { FabricObject, InteractionMode } from '../utils';
 
-class ModeHandler {
+class InteractionHandler {
     handler: Handler;
     constructor(handler: Handler) {
         this.handler = handler;
@@ -46,7 +46,7 @@ class ModeHandler {
         this.handler.canvas.renderAll();
     }
 
-    grab = (callback?: (obj: FabricObject) => any) => {
+    public grab = (callback?: (obj: FabricObject) => any) => {
         if (this.handler.interactionMode === 'grab') {
             return;
         }
@@ -74,7 +74,10 @@ class ModeHandler {
         this.handler.canvas.renderAll();
     }
 
-    drawing = (callback?: (obj: FabricObject) => any, type?: InteractionMode) => {
+    public drawing = (type?: InteractionMode, callback?: (obj: FabricObject) => any) => {
+        if (this.isDrawingMode()) {
+            return;
+        }
         this.handler.interactionMode = type;
         this.handler.canvas.selection = false;
         this.handler.canvas.defaultCursor = 'pointer';
@@ -99,7 +102,10 @@ class ModeHandler {
         this.handler.canvas.renderAll();
     }
 
-    moving = (e: any) => {
+    public moving = (e: any) => {
+        if (this.isDrawingMode()) {
+            return;
+        }
         const delta = new fabric.Point(e.movementX, e.movementY);
         this.handler.getObjects().forEach(obj => {
             if (obj.superType === 'element') {
@@ -111,6 +117,17 @@ class ModeHandler {
         });
         this.handler.canvas.relativePan(delta);
     }
+
+    /**
+     * @description Whether is drawing mode
+     * @returns
+     */
+    public isDrawingMode = () => {
+        return this.handler.interactionMode === 'link'
+        || this.handler.interactionMode === 'arrow'
+        || this.handler.interactionMode === 'line'
+        || this.handler.interactionMode === 'polygon';
+    }
 }
 
-export default ModeHandler;
+export default InteractionHandler;
