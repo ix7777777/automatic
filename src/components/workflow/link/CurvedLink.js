@@ -3,7 +3,7 @@ import { fabric } from 'fabric';
 import Link from './Link';
 
 const CurvedLink = fabric.util.createClass(Link, {
-    type: 'CurvedLink',
+    type: 'curvedLink',
     superType: 'link',
     initialize(fromNode, fromPort, toNode, toPort, options) {
         options = options || {};
