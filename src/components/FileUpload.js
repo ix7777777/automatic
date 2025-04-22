@@ -3,7 +3,7 @@ import { Upload, Icon } from 'antd';
 
 const { Dragger } = Upload;
 
-class ImageUpload extends Component {
+class FileUpload extends Component {
     state = {
         fileList: this.props.value ? [this.props.value] : [],
     }
@@ -52,4 +52,4 @@ class ImageUpload extends Component {
     }
 }
 
-export default ImageUpload;
+export default FileUpload;
