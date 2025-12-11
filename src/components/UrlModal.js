@@ -4,6 +4,12 @@ import { Form, Modal, Button, Input } from 'antd';
 import Icon from 'polestar-icons';
 
 class UrlModal extends Component {
+    static propTypes = {
+        value: PropTypes.any,
+        onChange: PropTypes.func,
+        form: PropTypes.any,
+    }
+
     handlers = {
         onOk: () => {
             const { onChange } = this.props;
@@ -64,10 +70,10 @@ class UrlModal extends Component {
             <React.Fragment>
                 <Form.Item label={label} colon={false}>
                     {
-                        getFieldDecorator('imageUrl', {
+                        getFieldDecorator('url', {
                             rules: [{
                                 required: true,
-                                message: 'Please input image url',
+                                message: 'Please input url',
                             }],
                             initialValue: url || '',
                         })(
